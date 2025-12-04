@@ -4,6 +4,7 @@ import bridgeImg from '../../assets/abouts/bridge.png';
 import restaurantImg from '../../assets/abouts/restaurent.png';
 import beachImg from '../../assets/abouts/Beach.png';
 import homeImg from '../../assets/abouts/home.png';
+import employeeImg from '../../assets/abouts/employe.png';
 
 export default function About() {
   return (
@@ -18,7 +19,10 @@ export default function About() {
           </div>
         </div>
       </section>
+      
+    
 
+      
 
       
       
@@ -236,6 +240,79 @@ export default function About() {
               <path d="M8 5v14l11-7z" />
             </svg>
           </button>
+        </div>
+      </section>
+      <section className="w-full bg-white">
+        <div className="max-w-6xl mx-auto px-4 md:px-8 py-12">
+          <div className="text-center">
+            <span className="inline-block bg-white text-primary text-xs font-medium tracking-wide px-3 py-1 rounded border border-primary/20">FIXLAND STAFF</span>
+            <h3 className="mt-4 text-3xl md:text-4xl font-semibold text-black">Expert Staff Persons</h3>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Card 1 */}
+            <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+              <img src={employeeImg} alt="Micheal Dean" className="w-full h-64 object-cover" />
+              <div className="p-4">
+                <h4 className="text-lg md:text-xl font-semibold text-black">Micheal Dean</h4>
+                <div className="mt-2 flex items-center gap-2">
+                  <span className="inline-block h-0.5 w-10 bg-primary"></span>
+                  <span className="text-xs uppercase tracking-wide text-primary">Chief Master</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Card 2 */}
+            <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+              <img src={employeeImg} alt="Arnold Taylor" className="w-full h-64 object-cover" />
+              <div className="p-4">
+                <h4 className="text-lg md:text-xl font-semibold text-black">Arnold Taylor</h4>
+                <div className="mt-2 flex items-center gap-2">
+                  <span className="inline-block h-0.5 w-10 bg-primary"></span>
+                  <span className="text-xs uppercase tracking-wide text-primary">Room Cleaner</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Card 3 */}
+            <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+              <img src={employeeImg} alt="Michel Robert" className="w-full h-64 object-cover" />
+              <div className="p-4">
+                <h4 className="text-lg md:text-xl font-semibold text-black">Michel Robert</h4>
+                <div className="mt-2 flex items-center gap-2">
+                  <span className="inline-block h-0.5 w-10 bg-primary"></span>
+                  <span className="text-xs uppercase tracking-wide text-primary">Assistant Chef</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Card 4 */}
+            <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+              <img src={employeeImg} alt="Robert John" className="w-full h-64 object-cover" />
+              <div className="p-4">
+                <h4 className="text-lg md:text-xl font-semibold text-black">Robert John</h4>
+                <div className="mt-2 flex items-center gap-2">
+                  <span className="inline-block h-0.5 w-10 bg-primary"></span>
+                  <span className="text-xs uppercase tracking-wide text-primary">Supervisor</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="w-full bg-accent">
+        <div className="max-w-6xl mx-auto px-4 md:px-8 py-12 text-center">
+          <span className="inline-block bg-white text-primary text-xs font-medium tracking-wide px-3 py-1 rounded">OUR CLIENTS</span>
+          <h3 className="mt-4 text-3xl md:text-4xl font-semibold text-black leading-tight">
+            We Have More Than 150+
+            <br className="hidden sm:block" />
+            Global Clients
+          </h3>
+          <p className="mt-3 text-sm text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            The Figma file provided is a PNG, so exporting vector icons directly isn’t possible.
+            <br className="hidden sm:block" />
+            If you’d like, I can add similar free icons as placeholders now and replace them later when SVGs are available.
+          </p>
         </div>
       </section>
     </main>

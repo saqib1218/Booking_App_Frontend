@@ -3,11 +3,12 @@ import { Link } from "react-router-dom";
 
 const Header = () => {
   const [homeOpen, setHomeOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   return (
     <header className="w-full shadow-md">
       <div className="w-full bg-primary text-white text-sm py-2">
         <div className="max-w-7xl mx-auto flex justify-between items-center px-4">
-          <div className="flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-3">
             <span className="inline-block w-1.5 h-1.5 bg-yellow-400 rounded-full" />
             <p>7523 Sabina Hawk, 115 District Ink, USA</p>
             <span className="inline-block w-1.5 h-1.5 bg-yellow-400 rounded-full" />
@@ -81,24 +82,77 @@ const Header = () => {
             <button className="hover:text-yellow-400">Contact</button>
           </nav>
           <div className="flex items-center gap-4">
-            <button aria-label="Search">
+            <button aria-label="Search" className="hidden md:inline-flex">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
                 <path d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm9.71 14.29-3.4-3.4a1 1 0 1 0-1.42 1.42l3.4 3.4a1 1 0 0 0 1.42-1.42z"/>
               </svg>
             </button>
-            <button aria-label="Menu">
+            <button aria-label="Menu" className="md:hidden" onClick={() => setMobileOpen(true)}>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
                 <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/>
               </svg>
             </button>
 
-            <button className="bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded-md font-semibold">
+            <button className="hidden md:inline-flex bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded-md font-semibold">
               Book Your Stay →
             </button>
           </div>
 
         </div>
       </div>
+      {/* Mobile sidebar menu */}
+      {mobileOpen && (
+        <>
+          <div
+            className="fixed inset-0 bg-black/40 z-40"
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+          />
+          <aside className="fixed inset-y-0 right-0 w-72 max-w-[80%] bg-secondary text-white z-50 shadow-xl transform transition-transform">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 bg-black" />
+                <span className="text-lg font-semibold">Fixyland</span>
+              </div>
+              <button aria-label="Close menu" onClick={() => setMobileOpen(false)} className="p-2">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-6 h-6" fill="currentColor"><path d="M18.3 5.71 12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.3 19.71 2.89 18.3 9.17 12 2.89 5.71 4.3 4.29l6.29 6.3 6.29-6.3z"/></svg>
+              </button>
+            </div>
+            <nav className="px-4 py-4 space-y-2 text-sm">
+              <button className="w-full flex items-center gap-2 px-2 py-2 rounded bg-white/10">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor"><path d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm9.71 14.29-3.4-3.4a1 1 0 1 0-1.42 1.42l3.4 3.4a1 1 0 0 0 1.42-1.42z"/></svg>
+                <span>Search</span>
+              </button>
+              <button
+                onClick={() => setHomeOpen((v) => !v)}
+                className="w-full flex items-center justify-between px-2 py-2 rounded hover:bg-white/10"
+              >
+                <span>Home</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className={`w-4 h-4 transition-transform ${homeOpen ? 'rotate-180' : ''}`} fill="currentColor"><path d="M7 10l5 5 5-5H7z"/></svg>
+              </button>
+              {homeOpen && (
+                <div className="ml-2 pl-2 border-l border-white/10 space-y-1">
+                  <Link to="/" onClick={() => { setHomeOpen(false); setMobileOpen(false); }} className="block px-2 py-2 rounded hover:bg-white/10">About us</Link>
+                  <Link to="/error" onClick={() => { setHomeOpen(false); setMobileOpen(false); }} className="block px-2 py-2 rounded hover:bg-white/10">Error</Link>
+                  <Link to="/booking" onClick={() => { setHomeOpen(false); setMobileOpen(false); }} className="block px-2 py-2 rounded hover:bg-white/10">Booking</Link>
+                </div>
+              )}
+
+              <button className="w-full text-left px-2 py-2 rounded hover:bg-white/10">Pages ▾</button>
+              <button className="w-full text-left px-2 py-2 rounded hover:bg-white/10">Rooms & Suites ▾</button>
+              <button className="w-full text-left px-2 py-2 rounded hover:bg-white/10">Services ▾</button>
+              <button className="w-full text-left px-2 py-2 rounded hover:bg-white/10">Blog</button>
+              <button className="w-full text-left px-2 py-2 rounded hover:bg-white/10">Contact</button>
+
+              <div className="pt-4">
+                <Link to="/booking" onClick={() => setMobileOpen(false)} className="inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded-md font-semibold">
+                  Book Your Stay →
+                </Link>
+              </div>
+            </nav>
+          </aside>
+        </>
+      )}
     </header>
   );
 };
