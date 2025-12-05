@@ -5,8 +5,27 @@ import restaurantImg from '../../assets/abouts/restaurent.png';
 import beachImg from '../../assets/abouts/Beach.png';
 import homeImg from '../../assets/abouts/home.png';
 import employeeImg from '../../assets/abouts/employe.png';
+import { useEffect, useState } from 'react';
+import { getStaff } from '../../services/staffService';
 
 export default function About() {
+  const [staff, setStaff] = useState([]);
+  const [loadingStaff, setLoadingStaff] = useState(false);
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        setLoadingStaff(true);
+        const data = await getStaff();
+        if (mounted) setStaff(Array.isArray(data) ? data : []);
+      } finally {
+        if (mounted) setLoadingStaff(false);
+      }
+    })();
+    return () => {
+      mounted = false;
+    };
+  }, []);
   return (
     <main className="bg-white min-h-screen">
       <section className="relative w-full">
@@ -254,10 +273,10 @@ export default function About() {
             <div className="bg-white rounded-xl shadow-sm overflow-hidden">
               <img src={employeeImg} alt="Micheal Dean" className="w-full h-64 object-cover" />
               <div className="p-4">
-                <h4 className="text-lg md:text-xl font-semibold text-black">Micheal Dean</h4>
+                <h4 className="text-lg md:text-xl font-semibold text-black">{loadingStaff ? 'Loading…' : (staff[0]?.name || 'Staff Member')}</h4>
                 <div className="mt-2 flex items-center gap-2">
                   <span className="inline-block h-0.5 w-10 bg-primary"></span>
-                  <span className="text-xs uppercase tracking-wide text-primary">Chief Master</span>
+                  <span className="text-xs uppercase tracking-wide text-primary">{loadingStaff ? '—' : (staff[0]?.designation || 'Designation')}</span>
                 </div>
               </div>
             </div>
@@ -266,10 +285,10 @@ export default function About() {
             <div className="bg-white rounded-xl shadow-sm overflow-hidden">
               <img src={employeeImg} alt="Arnold Taylor" className="w-full h-64 object-cover" />
               <div className="p-4">
-                <h4 className="text-lg md:text-xl font-semibold text-black">Arnold Taylor</h4>
+                <h4 className="text-lg md:text-xl font-semibold text-black">{loadingStaff ? 'Loading…' : (staff[1]?.name || 'Staff Member')}</h4>
                 <div className="mt-2 flex items-center gap-2">
                   <span className="inline-block h-0.5 w-10 bg-primary"></span>
-                  <span className="text-xs uppercase tracking-wide text-primary">Room Cleaner</span>
+                  <span className="text-xs uppercase tracking-wide text-primary">{loadingStaff ? '—' : (staff[1]?.designation || 'Designation')}</span>
                 </div>
               </div>
             </div>
@@ -278,10 +297,10 @@ export default function About() {
             <div className="bg-white rounded-xl shadow-sm overflow-hidden">
               <img src={employeeImg} alt="Michel Robert" className="w-full h-64 object-cover" />
               <div className="p-4">
-                <h4 className="text-lg md:text-xl font-semibold text-black">Michel Robert</h4>
+                <h4 className="text-lg md:text-xl font-semibold text-black">{loadingStaff ? 'Loading…' : (staff[2]?.name || 'Staff Member')}</h4>
                 <div className="mt-2 flex items-center gap-2">
                   <span className="inline-block h-0.5 w-10 bg-primary"></span>
-                  <span className="text-xs uppercase tracking-wide text-primary">Assistant Chef</span>
+                  <span className="text-xs uppercase tracking-wide text-primary">{loadingStaff ? '—' : (staff[2]?.designation || 'Designation')}</span>
                 </div>
               </div>
             </div>
@@ -290,10 +309,10 @@ export default function About() {
             <div className="bg-white rounded-xl shadow-sm overflow-hidden">
               <img src={employeeImg} alt="Robert John" className="w-full h-64 object-cover" />
               <div className="p-4">
-                <h4 className="text-lg md:text-xl font-semibold text-black">Robert John</h4>
+                <h4 className="text-lg md:text-xl font-semibold text-black">{loadingStaff ? 'Loading…' : (staff[3]?.name || 'Staff Member')}</h4>
                 <div className="mt-2 flex items-center gap-2">
                   <span className="inline-block h-0.5 w-10 bg-primary"></span>
-                  <span className="text-xs uppercase tracking-wide text-primary">Supervisor</span>
+                  <span className="text-xs uppercase tracking-wide text-primary">{loadingStaff ? '—' : (staff[3]?.designation || 'Designation')}</span>
                 </div>
               </div>
             </div>
